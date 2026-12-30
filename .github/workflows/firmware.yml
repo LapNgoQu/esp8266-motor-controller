@@ -1,0 +1,23 @@
+name: ESP8266 firmware validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host-side tests
+        run: python3 tests/test_firmware.py
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "1.x"
+      - name: Install ESP8266 Core 3.1.2
+        run: |
+          arduino-cli core update-index --additional-urls https://arduino.esp8266.com/stable/package_esp8266com_index.json
+          arduino-cli core install esp8266:esp8266@3.1.2 --additional-urls https://arduino.esp8266.com/stable/package_esp8266com_index.json
+      - name: Compile for NodeMCU 1.0
+        run: arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 firmware/ESP8266_Vibration

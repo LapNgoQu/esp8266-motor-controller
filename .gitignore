@@ -1,0 +1,19 @@
+# Build and editor files
+build/
+.pio/
+.vscode/
+*.elf
+*.bin
+*.map
+*.hex
+*.o
+*.d
+__pycache__/
+.DS_Store
+Thumbs.db
+# Local secrets and flash backups
+secrets.h
+*.local.h
+.env
+.env.*
+*.dump
