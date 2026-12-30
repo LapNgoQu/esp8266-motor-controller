@@ -106,3 +106,4 @@ Chưa đặt giấy phép mã nguồn; chủ repository quyết định quyền 
 - [MX1508 datasheet](https://uelectronics.com/wp-content/uploads/2018/04/MX1508_Datasheet.pdf) (áp dụng nếu đúng IC)
 - [MX1508 pinout / PWM](https://hoani.net/guides/engineering/electronics/mx1508)
 # esp8266-motor-controller
+# esp8266-motor-controller
